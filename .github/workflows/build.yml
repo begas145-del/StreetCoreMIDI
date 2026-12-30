@@ -1,0 +1,19 @@
+name: Build Windows VST3
+on: [push, workflow_dispatch]
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configurar
+        run: cmake -B build -A x64
+      - name: Compilar
+        run: cmake --build build --config Release --parallel
+      - name: Probar motor
+        run: ctest --test-dir build -C Release -R engine --output-on-failure
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StreetCoreMIDI-Windows
+          path: |
+            build/StreetCoreMIDI_artefacts/Release/VST3/
+            build/StreetCoreMIDI_artefacts/Release/Standalone/
